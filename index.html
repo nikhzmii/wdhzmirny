@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <title>H&amp;K Wedding Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f4ece1;--card:#fffaf3;--ink:#4a3728;--mute:#8b7560;--line:#e2d3bf;--accent:#a47551;--accent-ink:#fff;--soft:#ebdcc8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#231c16;--card:#2e251d;--ink:#f1e6d6;--mute:#b5a28c;--line:#44382c;--accent:#c9a07a;--accent-ink:#2a1f16;--soft:#3a2e22}}
-:root[data-theme="dark"]{--bg:#231c16;--card:#2e251d;--ink:#f1e6d6;--mute:#b5a28c;--line:#44382c;--accent:#c9a07a;--accent-ink:#2a1f16;--soft:#3a2e22}
+:root{--bg:#f1faf5;--card:#ffffff;--ink:#2f4a3e;--mute:#6f8f80;--line:#cfe8db;--accent:#2a8f6a;--accent-ink:#fff;--soft:#def3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16241f;--card:#1f322b;--ink:#e6f6ee;--mute:#9bc0ae;--line:#2f4a40;--accent:#6fd1a6;--accent-ink:#10281f;--soft:#29443a}}
+:root[data-theme="dark"]{--bg:#16241f;--card:#1f322b;--ink:#e6f6ee;--mute:#9bc0ae;--line:#2f4a40;--accent:#6fd1a6;--accent-ink:#10281f;--soft:#29443a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Nunito','Quicksand','Segoe UI',system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:28px;margin:4px 0;text-align:center;font-weight:600}
 .sub{text-align:center;color:var(--mute);font-size:14px;margin:0 0 14px}
@@ -46,14 +47,25 @@ button.add{background:var(--accent);color:var(--accent-ink);border:0;border-radi
 .empty{color:var(--mute);text-align:center;padding:10px}
 .hide{display:none}
 #mode{text-align:center;color:var(--mute);font-size:12px;margin-top:16px}
+body{background-image:radial-gradient(circle at 22px 22px,rgba(80,180,140,.20) 3px,transparent 4px);background-size:46px 46px}
+h1{font-weight:800;color:var(--accent);letter-spacing:.5px}
+.card,.stats div,.count{border-radius:22px;box-shadow:0 6px 18px rgba(42,143,106,.14)}
+.count{border:2px dashed var(--accent)}
+.count b{font-size:40px;color:var(--accent)}
+nav button,button.add{border-radius:999px;font-weight:700}
+nav button.on{box-shadow:0 4px 12px rgba(42,143,106,.35)}
+input,select{border-radius:14px}
+.chip{border-radius:14px}
+.item{border-top:2px dotted var(--line)}
+.stats b{color:var(--accent)}
 </style>
 </head>
 <body>
 <main>
-<h1>H&amp;K</h1>
+<h1>💍 H&amp;K 💍</h1>
 <div class="count"><div><b id="days">–</b> <span id="dl">days to go</span></div>
 <div style="color:var(--mute);font-size:14px;margin-top:4px">13 March 2027</div></div>
-<nav id="tabs"><button data-t="tasks" class="on">Checklist</button><button data-t="guests">Guests</button><button data-t="vendors">Groom</button><button data-t="vendors2">Bride</button></nav>
+<nav id="tabs"><button data-t="tasks" class="on">📝 Checklist</button><button data-t="guests">💌 Guests</button><button data-t="vendors">🤵 Groom</button><button data-t="vendors2">👰 Bride</button></nav>
 
 <section id="p-tasks">
 <div class="stats"><div><b id="s-t1">0</b>done</div><div><b id="s-t2">0</b>to do</div></div>
@@ -152,7 +164,7 @@ function draw(){
     const w=el('div','t');w.append(el('span',null,t.text),mkChips(+t.cost||0,+t.paid||0,t.status||'TBD'));
     r.append(cb,w,editBtn('tasks',t),xbtn('tasks',t.id));tl.append(r);
   });
-  if(!ts.length){const e=el('div','empty','No tasks yet. ');const b=el('button','add','Add a starter checklist');b.onclick=seed;e.append(b);tl.append(e)}
+  if(!ts.length)tl.append(el('div','empty','No tasks yet.'));
   $('s-t1').textContent=S.tasks.filter(t=>t.done).length;
   $('s-t2').textContent=S.tasks.filter(t=>!t.done).length;
   // budget
