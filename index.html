@@ -38,7 +38,9 @@ button.add{background:var(--accent);color:var(--accent-ink);border:0;border-radi
 .chip b{font-size:15px;color:var(--ink)}
 .chip.bal{background:var(--accent)}
 .chip.bal em,.chip.bal b{color:var(--accent-ink)}
-.chip.ok{background:rgba(76,150,90,.28)}
+.chip.ok{background:#2ecc71}
+.chip.ok em,.chip.ok b{color:#0b3d1f}
+.item.paid{background:rgba(46,204,113,.22);box-shadow:inset 0 0 0 2px #2ecc71;border-radius:16px;padding:8px 10px;margin:6px 0;border-top-color:transparent}
 .chip.mid{background:rgba(220,160,40,.30)}
 .chip.tbd{background:rgba(140,140,140,.25)}
 .stats{display:flex;gap:8px;margin-bottom:12px}
@@ -159,7 +161,7 @@ function draw(){
   const ts=[...S.tasks].sort((a,b)=>(a.done-b.done)||((a.at||0)-(b.at||0)));
   ts.forEach(t=>{
     if(ed==='tasks:'+t.id){tl.append(editRow('tasks',[['text','Task'],['cost','Cost (RM)','number'],['paid','Paid (RM)','number'],['status','','',['TBD','Depo paid','Fully paid']]]));return}
-    const r=el('div','item'+(t.done?' done':''));
+    const r=el('div','item'+(t.done?' done':'')+(t.status==='Fully paid'?' paid':''));
     const cb=el('input');cb.type='checkbox';cb.checked=!!t.done;cb.onchange=()=>put('tasks',{...t,done:cb.checked});
     const w=el('div','t');w.append(el('span',null,t.text),mkChips(+t.cost||0,+t.paid||0,t.status||'TBD'));
     r.append(cb,w,editBtn('tasks',t),xbtn('tasks',t.id));tl.append(r);
@@ -202,7 +204,7 @@ function drawV(c,lid,a1,a2,a3){
     const paid=v.paid!=null?+v.paid:(+v.dep||0),cost=+v.cost||0;dep+=paid;tc+=cost;
     if(ed===c+':'+v.id){vl.append(editRow(c,[['name','Vendor'],['phone','Phone','tel'],['cost','Cost (RM)','number'],['paid','Paid (RM)','number'],['status','','',['TBD','Depo paid','Fully paid']]]));return}
     const r=el('div','item');
-    const w=el('div','t');w.append(el('span',null,v.name));
+    const w=el('div','t');w.append(el('span',null,v.name));if(v.status==='Fully paid')r.classList.add('paid');
     const sm=el('small',null,'');
     if(v.phone){const a=el('a',null,v.phone);a.href='tel:'+v.phone.replace(/[^0-9+]/g,'');sm.append(a)}
     const ch=el('div','chips');
